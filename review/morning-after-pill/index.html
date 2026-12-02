@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="mediway-remake 8305f2f16d33e6d18671c3ec547667473b1d889a-dirty">
+<meta name="generator" content="mediway-remake 405d6c7d90afdc2cf01fb11bea3666f590fb7ae4-dirty">
 
 
 <title>Morning-After Pill in Singapore | Mediway Medical Centre</title>
@@ -733,6 +733,8 @@ a.mega__title:hover { color: var(--hover-ink); }
 }
 
 .why { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+.why__body .lead { margin: 20px 0 48px; max-width: 29.49em; }
+.why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 48px; }
 .why__item .icon-dot { margin-bottom: 18px; }
 .why__item h3 { margin-bottom: 8px; }
 .why__item p { font-size: var(--type-body-sm); line-height: 1.6; }
@@ -740,6 +742,7 @@ a.mega__title:hover { color: var(--hover-ink); }
   .why { grid-template-columns: 1fr; gap: 48px; }
 }
 @media (max-width: 640px) {
+  .why__grid { grid-template-columns: 1fr; gap: 28px; }
   .why__item { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; }
   .why__item .icon-dot { grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; }
   .why__item .icon-dot .ico { width: var(--icon-md); height: var(--icon-md); }
@@ -1125,6 +1128,10 @@ body.has-dialog { overflow: hidden; }
 @supports (color: color-mix(in srgb, red, blue)) { .page-inner main :is(.feature-card, .price-card, .icon-list__item, .bring-card, .exam-card):hover { border-color: color-mix(in srgb, var(--color-pink) 45%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .page-inner main :is(.feature-card, .price-card, .icon-list__item, .bring-card, .exam-card):hover { transform: none; } }
 .page-inner main .section .text-accent, .page-inner main .book .text-accent { color: inherit; }
+.page-inner .why__collage { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; align-self: center; aspect-ratio: 3 / 2; }
+.page-inner .why__collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--radius-lg); }
+.page-inner .why__collage img:not(.why__collage-wide) { grid-column: 2; }
+.page-inner .why__collage .why__collage-wide { grid-column: 1; grid-row: 1 / 3; }
 @media (max-width: 1360px) {
   .page-inner :is(.section--steps, .book) > .container::before { inset-inline: 8px; }
 }
@@ -1364,6 +1371,8 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
     radial-gradient(900px 480px at 100% 100%, color-mix(in srgb, var(--color-blue) 7%, transparent), transparent 70%),
     color-mix(in srgb, var(--color-blue) 3%, white); border: 1px solid color-mix(in srgb, var(--color-pink) 14%, var(--border-hairline)); } }
 .card.flow__card { gap: 0; padding: 28px 28px 24px; background: var(--surface-card); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); }
+.page-inner .section--flow { padding-block: var(--section-space); }
+.page-inner .section--flow > .container::before { display: none; }
 .flow__line { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .flow__line path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .flow__node {
@@ -1372,12 +1381,23 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
   transition: background-color var(--duration), border-color var(--duration);
 }
 @supports (color: color-mix(in srgb, red, blue)) { .flow__node { border: 3px solid color-mix(in srgb, var(--color-pink) 45%, white); } }
+.flow-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 0; list-style: none; }
+.flow-steps__item { display: grid; grid-template-columns: var(--flow-rail) minmax(0, 1fr); column-gap: var(--flow-rail-gap); row-gap: 4px; align-items: start; }
 .flow-steps__dot {
   position: relative; z-index: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: var(--flow-rail); height: var(--flow-rail); border-radius: 50%;
   background: var(--color-tint-pink); color: var(--color-pink); box-shadow: 0 0 0 6px var(--surface-card);
   transition: box-shadow var(--duration) var(--ease);
 }
 .flow-steps__dot > .ico { width: 24px; height: 24px; }
+.flow-steps__num {
+  position: absolute; top: -4px; right: -6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--color-tint-blue); box-shadow: 0 0 0 2px var(--surface-card), inset 0 0 0 1px var(--border-hairline-strong);
+  font-size: var(--type-caption); font-weight: var(--weight-bold); line-height: 1; color: var(--text-link);
+}
+.flow-steps__title { padding-top: 4px; font-size: var(--type-body); line-height: 1.35; color: var(--text-heading); }
+.flow-steps__item p { font-size: var(--type-body-sm); font-weight: var(--weight-light); line-height: 1.6; color: var(--text-body); }
+.flow-steps__item:not(:has(.flow-steps__title)) p { grid-row: 1 / span 2; align-self: center; }
+.flow-steps__item p strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .flow-checks__tick {
   position: relative; z-index: 2; justify-self: center; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--color-tint-pink-strong); color: var(--color-pink);
@@ -1389,17 +1409,31 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 @supports (color: color-mix(in srgb, red, blue)) { .flow-steps__dot.is-lit { box-shadow: 0 0 0 6px var(--surface-card), 0 0 0 9px color-mix(in srgb, var(--color-pink) 30%, transparent); } }
 .flow__node.is-lit { background: var(--color-pink); border-color: var(--color-pink); animation: steps-pop 0.5s var(--ease-snap); }
 .flow-checks__tick.is-lit { animation: steps-pop 0.45s var(--ease-snap); }
+.flow-steps { position: relative; }
+.flow:not(.is-js) .flow-steps::before {
+  content: ""; position: absolute; left: calc(var(--flow-rail) / 2 - 1px); top: calc(var(--flow-rail) / 2); bottom: calc(var(--flow-rail) / 2); width: 2px;
+  background: linear-gradient(180deg, rgba(40, 111, 183, 0.35), rgba(239, 91, 160, 0.55));
+}
+@supports (color: color-mix(in srgb, red, blue)) { .flow:not(.is-js) .flow-steps::before { background: linear-gradient(180deg, color-mix(in oklch, var(--color-blue) 35%, transparent), color-mix(in oklch, var(--color-pink) 55%, transparent)); } }
 @media (min-width: 1025px) {
   .flow { padding: 40px 44px; gap: 40px; }
   .card.flow__card { padding: 34px 44px 30px; }
+  .flow-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .flow-steps__item { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .flow-steps__dot { --flow-dot: 68px; width: var(--flow-dot); height: var(--flow-dot); margin-bottom: 6px; }
   .flow-steps__dot > .ico { width: 26px; height: 26px; }
+  .flow-steps__title { padding-top: 0; }
+  .flow-steps__item p { max-width: 17.95em; }
   .flow-checks__tick { margin-top: -1px; }
+  .flow:not(.is-js) .flow-steps::before { left: 12%; right: 12%; top: 34px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, rgba(40, 111, 183, 0.35), rgba(239, 91, 160, 0.55)); }
+@supports (color: color-mix(in srgb, red, blue)) { .flow:not(.is-js) .flow-steps::before { background: linear-gradient(90deg, color-mix(in oklch, var(--color-blue) 35%, transparent), color-mix(in oklch, var(--color-pink) 55%, transparent)); } }
 }
 @media (max-width: 640px) {
   .flow { --flow-rail: 48px; --flow-rail-gap: 14px; margin-inline: -8px; padding: 16px 12px; gap: 24px; border-radius: var(--radius-lg); }
   .card.flow__card { padding: 22px 16px 18px; }
+  .flow-steps { gap: 22px; }
   .flow-steps__dot > .ico { width: 22px; height: 22px; }
+  .flow-steps__num { width: 22px; height: 22px; top: -5px; right: -7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-steps__dot.is-lit, .flow__node.is-lit, .flow-checks__tick.is-lit { animation: none; }
@@ -1453,7 +1487,10 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 .img-facts strong { display: block; font-size: var(--type-body); font-weight: var(--weight-bold); line-height: 1.25; color: var(--color-blue); }
 .img-facts small { display: block; margin-top: 2px; font-size: var(--type-caption); line-height: 1.35; color: var(--text-muted); }
 .img-callout h3 { margin-bottom: 4px; font-size: var(--type-body); color: var(--text-heading); }
-.img-callout p + p { margin-top: 8px; }
+.img-callout p + p { margin-top: 8px; } .img-sec--flow .img-callout { max-width: 1120px; margin-inline: auto; }
+@media (min-width: 1025px) {
+  .img-sec--flow .flow-steps:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .img-reads__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 15px 2px; border-bottom: 1px solid var(--border-hairline); color: inherit; text-decoration: none; }
 @media (max-width: 640px) {
   .img-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; margin-top: 24px; padding-top: 18px; }
@@ -1579,7 +1616,24 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
 .icon-dot--green, .book__option .icon-dot--green, .page-inner main .book__option .icon-dot--green,
 .book__option--whatsapp:hover .icon-dot { background: var(--color-whatsapp-tint); color: var(--color-whatsapp); }
 .book__option--whatsapp .book__value { color: var(--text-whatsapp); } main h2.display { color: var(--color-blue); }
+
+.vx-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 40px; align-items: start; max-width: 1120px; margin-inline: auto; }
+.vx-split--center { align-items: center; }
+@media (max-width: 900px) {
+  .vx-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
 @keyframes vx-md-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.vx-paras { display: grid; gap: 18px; }
+.vx-paras p { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; font-size: var(--type-body-sm); line-height: 1.7; color: var(--text-body); }
+.vx-paras .icon-dot { margin-top: 2px; }
+.vx-paras strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
+.card.vx-strains2 { --ft-ok: var(--color-status-normal); gap: 14px; padding: 22px 24px; }
+.vx-strains2 .img-fc__rows li > .icon-dot { flex: none; }
+.vx-strains2 .ft-rc__foot span { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--weight-semibold); color: var(--text-heading); }
+.vx-strains2 .ft-rc__foot .ico { width: 16px; height: 16px; color: var(--color-status-normal); }
+.vx-strains2__photo { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 3 / 4; margin-inline: auto; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-md); background: var(--color-tint-blue); }
+@media (max-width: 760px) { .vx-strains2__photo { width: 260px; } }
+@media (max-width: 640px) { .vx-strains2__photo { width: 220px; } }
 .vx-group__rows { display: grid; gap: 6px; }
 .vx-group__rows li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: var(--radius-md); background: #f4f8fc; font-size: var(--type-ui); font-weight: var(--weight-medium); line-height: 1.45; color: var(--text-heading); transition: background var(--duration-fast); }
 @supports (color: color-mix(in srgb, red, blue)) { .vx-group__rows li { background: color-mix(in oklch, var(--color-blue) 5%, white); } }
@@ -1600,12 +1654,15 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
 .vx-areas .vx-group__rows li { align-items: flex-start; }
 .vx-areas__dot { flex: none; width: 7px; height: 7px; margin: 8px 4px 0 3px; border-radius: 50%; background: var(--color-blue); opacity: 0.55; transition: opacity var(--duration-fast), transform var(--duration-fast) var(--ease-snap); }
 .vx-areas .vx-group__rows li:hover .vx-areas__dot { opacity: 1; transform: scale(1.3); }
+.img-sec--why .why__body .lead strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .ft-rc__foot.vx-plist__foot { justify-content: flex-start; align-items: flex-start; gap: 10px; font-size: var(--type-ui); line-height: 1.6; color: var(--text-body); }
 .vx-plist__foot > .ico { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--text-link); }
 .vx-plist__foot strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
+.vx-strains2--groups .img-fc__rows strong { font-weight: var(--weight-semibold); line-height: 1.5; }
 .card.vx-risk { padding: 18px; }
 .vx-risk .vx-group__rows li { font-weight: var(--weight-regular); color: var(--text-body); }
-.vx-risk .vx-group__rows strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
+.vx-risk .vx-group__rows strong { font-weight: var(--weight-semibold); color: var(--text-heading); } .img-sec--why .why__item a{ font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.img-sec--why .why__body > h2 + .why__grid { margin-top: 28px; }
 .vx-board__rows li { justify-content: flex-start; gap: 14px; transition: background var(--duration-fast), transform var(--duration-fast) var(--ease-snap); }
 .vx-board__rows li:hover { transform: translateY(-1px); }
 .vx-board__rows .icon-dot { flex: none; }
@@ -1615,12 +1672,14 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
 .vx-board__rows li:hover .vx-board__price strong { color: var(--text-accent-strong); }
 .vx-board .ft-rc__foot.vx-plist__foot { font-size: var(--type-ui); }
 @media (max-width: 760px) { .vx-board__rows li { gap: 12px; padding: 12px; } .vx-board__rows li:hover { transform: none; } }
+.vx-paras a, .vx-paras a strong { font-weight: var(--weight-semibold); color: var(--text-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.vx-aside-rows { display: grid; gap: 8px; }
+.vx-aside-rows li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: #f4f8fc; font-size: var(--type-ui); line-height: 1.5; color: var(--text-body); transition: background var(--duration-fast); }
+@supports (color: color-mix(in srgb, red, blue)) { .vx-aside-rows li { background: color-mix(in oklch, var(--color-blue) 5%, white); } }
+.vx-aside-rows li:hover { background: var(--hover-tint); }
+.vx-aside-rows .icon-dot { flex: none; margin-top: 1px; }
+.vx-aside-rows strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .img-blocks__list--dots li { align-items: flex-start; } .img-blocks__list--dots .vx-areas__dot { margin-top: 9px; }
-.img-blocks__list--steps { list-style: none; }
-.img-blocks__list--steps li { display: flex; gap: 12px; align-items: flex-start; }
-.img-step-num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: -1px; border-radius: 50%; background: var(--color-tint-pink); font-size: var(--type-label); font-weight: var(--weight-bold); color: var(--text-accent-strong); font-variant-numeric: tabular-nums; }
-.img-blocks__steps li > span:last-child { display: grid; gap: 2px; }
-.img-blocks__steps strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); width: 100%; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
 @media (max-width: 899px) {
   .jobs { grid-template-columns: 1fr; max-width: 680px; }
@@ -1805,6 +1864,21 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
 @media (max-width: 640px) {
   .phone-v2--inner .pf .section-head { margin-bottom: 12px; }
   .phone-v2--inner .pf .container.why { gap: 16px; }
+  .phone-v2--inner .pf:not(.is-open) .why__body .lead { margin-bottom: 0; }
+}
+@media (max-width: 640px) {
+  .phone-v2 .why > .why__body > :is(h2, .lead) { text-align: center; }
+  .phone-v2 .why > .why__body > .lead { margin-inline: auto; }
+  .phone-v2 .pf .why__body > :is(.why__photo, .why__collage) { margin-bottom: 28px; }
+  .phone-v2.phone-v2--clinic-open .why__collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; aspect-ratio: auto;
+  }
+  .phone-v2.phone-v2--clinic-open .why__collage img:not(.why__collage-wide) {
+    grid-column: auto; height: auto; aspect-ratio: 11 / 10;
+  }
+  .phone-v2.phone-v2--clinic-open .why__collage .why__collage-wide {
+    grid-column: 1 / -1; grid-row: 2; height: auto; aspect-ratio: 17 / 9;
+  }
 }
 .phone-v2 .ribbon-sign { display: none; }
 @media (max-width: 640px) {
@@ -1959,6 +2033,20 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
   .phone-v2 .mobile-bar--v2, .phone-v2 .mobile-bar--v2.is-away, .phone-v2 .to-top, .phone-v2 .to-top.is-shown { transition: none; }
 }
 
+@media (max-width: 640px) {
+  .phone-v2 .flow {
+    --flow-rail: 36px; --flow-rail-gap: 12px; gap: 0; padding: 20px 16px;
+    border: 1px solid var(--border-hairline); background: var(--surface-card); box-shadow: var(--shadow-card);
+  }
+  .phone-v2 .card.flow__card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .phone-v2 .card.flow__card + .card.flow__card { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border-hairline); }
+  .phone-v2 .flow-steps { gap: 18px; }
+  .phone-v2 .flow-steps__dot > .ico { width: 18px; height: 18px; }
+  .phone-v2 .flow-steps__num { width: 18px; height: 18px; top: -5px; right: -7px; font-size: var(--type-label); }
+  .phone-v2 .flow-checks__tick { width: 24px; height: 24px; }
+  .phone-v2 .flow-checks__tick .ico { width: 13px; height: 13px; }
+}
+
 .phone-v2 .visit-entrance { display: none; }
 @media (max-width: 640px) {
   .phone-v2 .visit-entrance { display: block; margin: 4px 0 12px; overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 3 / 2; }
@@ -2109,7 +2197,7 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
 }
 </style><noscript><style>button.menu-toggle, .site-search, .blog-side__search, .bl-side__search, .nf-search, .pkg__actions, .pkg__ref { display: none !important; } .pkg__ref-text { display: inline !important; } .pkg__ref-text::before { content: attr(data-text); } .nav__item:is(:hover, :focus-within) .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; } @media (max-width: 1199px) { .mobile-menu:target { display: block; } } @media (max-width: 640px) { .site-header__bar > noscript { margin-left: auto; } }</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mediwaymedical.com/#website","@type":"WebSite","description":"Singapore GP clinic with on-site X-ray, health screening, statutory medical examinations, vaccinations, STD testing, and diagnostic imaging.","inLanguage":"en-SG","name":"Mediway Medical Centre","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":{"@type":"EntryPoint","urlTemplate":"https://mediwaymedical.com/?s={search_term_string}"}},"publisher":{"@id":"https://mediwaymedical.com/#organization"},"url":"https://mediwaymedical.com/"},{"@id":"https://mediwaymedical.com/#organization","@type":["MedicalClinic","MedicalOrganization"],"address":{"@type":"PostalAddress","addressCountry":"SG","addressLocality":"Singapore","postalCode":"058416","streetAddress":"20 Upper Circular Rd, #B1-26/29 The Riverwalk"},"areaServed":{"@type":"Country","name":"Singapore"},"availableService":[{"@type":"MedicalTest","name":"Health Screening","url":"https://mediwaymedical.com/health-screening/"},{"@type":"MedicalTest","name":"Statutory Medical Examinations","url":"https://mediwaymedical.com/medical-examination/"},{"@type":"DiagnosticProcedure","description":"On-site X-ray; referrals for ultrasound, CT, MRI and DEXA scans.","name":"Diagnostic Imaging","url":"https://mediwaymedical.com/diagnostic-imaging/"},{"@type":"MedicalTest","name":"STD Testing","url":"https://mediwaymedical.com/std/"},{"@type":"MedicalTherapy","name":"STD Treatment","url":"https://mediwaymedical.com/std/"},{"@type":"MedicalTest","name":"HIV Testing","url":"https://mediwaymedical.com/hiv/"},{"@type":"MedicalTest","name":"HPV Testing","url":"https://mediwaymedical.com/hpv/"},{"@type":"MedicalProcedure","name":"HPV Vaccination","url":"https://mediwaymedical.com/hpv/"},{"@type":"MedicalProcedure","description":"Travel, flu, hepatitis and MMR vaccinations.","name":"Vaccinations","url":"https://mediwaymedical.com/vaccinations/"},{"@type":"MedicalProcedure","description":"Pap smear, fertility and premarital health services.","name":"Women's Health Services","url":"https://mediwaymedical.com/womens-health/"},{"@type":"MedicalTest","name":"Allergy Testing","url":"https://mediwaymedical.com/allergy-test/"}],"contactPoint":{"@type":"ContactPoint","areaServed":"SG","availableLanguage":"English","contactType":"customer service","email":"enquiry@mediwaymedical.com","telephone":"+65 6909 0190"},"description":"Singapore GP clinic with on-site X-ray, health screening, statutory medical examinations, vaccinations, STD testing, and diagnostic imaging.","email":"enquiry@mediwaymedical.com","foundingDate":"2016","geo":{"@type":"GeoCoordinates","latitude":1.2883,"longitude":103.8463},"hasMap":"https://maps.app.goo.gl/yAqGPe8agrY5tY989","image":"https://mediwaymedical.com/wp-content/uploads/2026/01/Our-Mediway-Medical-Team.webp","isAcceptingNewPatients":true,"logo":{"@id":"https://mediwaymedical.com/#logo","@type":"ImageObject","caption":"Mediway Medical Centre","contentUrl":"https://mediwaymedical.com/wp-content/uploads/2026/05/cropped-mediway-favicon.png","height":512,"url":"https://mediwaymedical.com/wp-content/uploads/2026/05/cropped-mediway-favicon.png","width":512},"medicalSpecialty":"https://schema.org/PrimaryCare","name":"Mediway Medical Centre","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","closes":"18:00","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30"},{"@type":"OpeningHoursSpecification","closes":"13:00","dayOfWeek":"Saturday","opens":"07:30"}],"priceRange":"$$","sameAs":["https://www.facebook.com/MediwayMedical/","https://www.instagram.com/mediwaymedicalcentre/","https://www.linkedin.com/company/mediway-medical-centre","https://maps.app.goo.gl/yAqGPe8agrY5tY989"],"telephone":"+65 6909 0190","url":"https://mediwaymedical.com/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalWebPage","@id":"https://mediwaymedical.com/morning-after-pill/#medicalwebpage","url":"https://mediwaymedical.com/morning-after-pill/","name":"Morning-After Pill in Singapore","headline":"Morning-After Pill in Singapore","description":"See a doctor for the morning-after pill at Clarke Quay. Walk in or WhatsApp us first. Consultation $38; medication $38 if prescribed. Private and discreet.","inLanguage":"en-SG","isPartOf":{"@id":"https://mediwaymedical.com/#website"},"dateModified":"2026-12-01T15:57:36+08:00","lastReviewed":"2026-12-01","reviewedBy":{"@type":"Physician","@id":"https://mediwaymedical.com/darrenchan/#physician","name":"Dr. Darren Chan","url":"https://mediwaymedical.com/darrenchan/"},"audience":{"@type":"MedicalAudience","audienceType":"Patient","geographicArea":{"@type":"Country","name":"Singapore"}},"publisher":{"@id":"https://mediwaymedical.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalWebPage","@id":"https://mediwaymedical.com/morning-after-pill/#medicalwebpage","url":"https://mediwaymedical.com/morning-after-pill/","name":"Morning-After Pill in Singapore","headline":"Morning-After Pill in Singapore","description":"See a doctor for the morning-after pill at Clarke Quay. Walk in or WhatsApp us first. Consultation $38; medication $38 if prescribed. Private and discreet.","inLanguage":"en-SG","isPartOf":{"@id":"https://mediwaymedical.com/#website"},"dateModified":"2026-12-02T21:13:34+08:00","lastReviewed":"2026-12-01","reviewedBy":{"@type":"Physician","@id":"https://mediwaymedical.com/darrenchan/#physician","name":"Dr. Darren Chan","url":"https://mediwaymedical.com/darrenchan/"},"audience":{"@type":"MedicalAudience","audienceType":"Patient","geographicArea":{"@type":"Country","name":"Singapore"}},"publisher":{"@id":"https://mediwaymedical.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I buy the morning-after pill at a pharmacy in Singapore without a prescription?","acceptedAnswer":{"@type":"Answer","text":"No. In Singapore, the morning-after pill is a prescription-only medicine, so you need to see a doctor first. At Mediway, you can walk in during opening hours or WhatsApp us before you come. If the pill is suitable for you, the doctor prescribes it during the same visit."}},{"@type":"Question","name":"How much does the morning-after pill cost at Mediway?","acceptedAnswer":{"@type":"Answer","text":"The doctor's consultation is $38, and the medication is $38 if the doctor prescribes it, so $76 in total. Both prices include GST. You pay for the consultation even if the pill turns out not to be suitable, and the doctor will explain why. Prices may change, so please contact us for the latest pricing."}},{"@type":"Question","name":"How soon do I need to take it, and does it always work?","acceptedAnswer":{"@type":"Answer","text":"The pill we prescribe should be taken within 72 hours (3 days) of unprotected sex, and it is more effective the sooner it is taken. It lowers the chance of pregnancy but does not prevent every pregnancy. If your next period is more than a week late, or unusually light, take a pregnancy test."}},{"@type":"Question","name":"Is the morning-after pill the same as an abortion pill?","acceptedAnswer":{"@type":"Answer","text":"No. The morning-after pill works mainly by delaying or preventing ovulation. It does not end a pregnancy that has already started. If you are worried you may already be pregnant, tell the doctor, who can advise on a pregnancy test first."}},{"@type":"Question","name":"Can my partner or a friend get the pill for me?","acceptedAnswer":{"@type":"Answer","text":"No. The doctor needs to speak with the person who will take the pill, to check it is suitable for her. Your consultation is private, and you are welcome to come alone or bring someone with you for support."}},{"@type":"Question","name":"Do I need an appointment?","acceptedAnswer":{"@type":"Answer","text":"No. You can walk in during opening hours: Monday to Friday 7:30am to 6pm (last registration 5:30 PM), and Saturday 7:30am to 1pm. We are closed on Sundays and public holidays. We recommend WhatsApping us first to check the wait."}},{"@type":"Question","name":"Will the morning-after pill affect my future fertility?","acceptedAnswer":{"@type":"Answer","text":"No. Emergency contraception does not affect your ability to become pregnant in the future. It does not protect you for the rest of your cycle either, so use condoms or another method of contraception afterwards. The doctor can help you choose a regular method."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mediwaymedical.com/"},{"@type":"ListItem","position":2,"name":"Women's Health","item":"https://mediwaymedical.com/womens-health/"},{"@type":"ListItem","position":3,"name":"Morning-After Pill","item":"https://mediwaymedical.com/morning-after-pill/"}]}</script>
 <style>@media (max-width: 640px) { html.has-menu, html:has(body.phone-v2 .site-header.is-searching), html.has-dialog { overflow: hidden; } } @media (max-width: 640px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; } }</style>
@@ -2531,16 +2619,51 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
   </div>
 </section>
 
-<section class="section img-sec img-sec--blocks">
+<section class="section section--steps section--flow img-sec img-sec--flow">
   <div class="container">
     <div class="section-head section-head--stacked"><h2 class="display">What to Expect at Your Visit</h2></div>
-    <div class="img-blocks"><ol class="card img-blocks__list img-blocks__list--steps img-blocks__steps" data-reveal><li><span class="img-step-num" aria-hidden="true">1</span><span><strong>WhatsApp us first, or walk in.</strong> We recommend a quick WhatsApp to check the wait, and you can ask questions before you come. You can also walk in during opening hours.</span></li><li><span class="img-step-num" aria-hidden="true">2</span><span><strong>A private consultation with the doctor.</strong> The doctor asks when you had sex, about your menstrual cycle, any medicines you take and your general health. Some medicines and body weight can affect how well the pill works, so it helps to be open.</span></li><li><span class="img-step-num" aria-hidden="true">3</span><span><strong>If it is suitable, the doctor prescribes it at the clinic.</strong> You can usually take the pill straight away.</span></li><li><span class="img-step-num" aria-hidden="true">4</span><span><strong>Advice for the days ahead.</strong> This covers possible side effects, when to expect your next period, when to take a pregnancy test, and options for regular contraception.</span></li></ol>
-      <div class="ft-callout img-callout"><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><div><p>The doctor needs to speak with the person who will take the pill, so a partner or friend cannot collect it on your behalf. If you are under 16, you will need consent from a parent or guardian.</p></div></div>
+<div class="flow" data-flow>
+  <div class="card flow__card flow__card--steps">
+    <ol class="flow-steps">
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="flow-steps__num" aria-hidden="true">1</span></span>
+        <h3 class="flow-steps__title">WhatsApp us first, or walk in</h3>
+        <p>We recommend a quick WhatsApp to check the wait, and you can ask questions before you come. You can also walk in during opening hours.</p>
+      </li>
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-shield"/></svg><span class="flow-steps__num" aria-hidden="true">2</span></span>
+        <h3 class="flow-steps__title">A private consultation with the doctor</h3>
+        <p>The doctor asks when you had sex, about your menstrual cycle, any medicines you take and your general health. Some medicines and body weight can affect how well the pill works, so it helps to be open.</p>
+      </li>
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-filecheck"/></svg><span class="flow-steps__num" aria-hidden="true">3</span></span>
+        <h3 class="flow-steps__title">If it is suitable, the doctor prescribes it at the clinic</h3>
+        <p>You can usually take the pill straight away.</p>
+      </li>
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-calendar"/></svg><span class="flow-steps__num" aria-hidden="true">4</span></span>
+        <h3 class="flow-steps__title">Advice for the days ahead</h3>
+        <p>This covers possible side effects, when to expect your next period, when to take a pregnancy test, and options for regular contraception.</p>
+      </li>
+    </ol>
+  </div>
+</div>
+    <div class="ft-callout img-callout"><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3></h3><p>The doctor needs to speak with the person who will take the pill, so a partner or friend cannot collect it on your behalf. If you are under 16, you will need consent from a parent or guardian.</p></div></div>
+  </div>
+</section>
+
+<section class="ls-tint section img-sec img-sec--text">
+  <div class="container">
+    <div class="section-head section-head--stacked"><h2 class="display">Medically Reviewed by Dr Darren Chan</h2></div><div class="vx-split vx-split--center">
+      <div class="vx-paras"><p data-reveal><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-stethoscope"/></svg></span><span><strong>Dr Darren Chan</strong> is Mediway's Medical Director and an <strong>accredited Family Physician</strong>. He reviewed the medical information on this page.</span></p><p data-reveal><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-graduation"/></svg></span><span><strong>Qualifications:</strong> MBBS (Hons), Monash University · MRCS (Edinburgh) · Graduate Diploma in Family Medicine (NUS)</span></p><p data-reveal><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span>He consults in English and Mandarin.</span></p><p data-reveal><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><span>Read <a href="https://mediwaymedical.com/darrenchan/">Dr Chan's profile</a>.</span></p></div><aside class="card card--raised ft-rc vx-strains2 vx-strains2--groups" data-reveal>
+        <div class="ft-rc__head"><span class="ft-rc__title"><span class="ft-rc__live" aria-hidden="true"></span>DR DARREN CHAN</span></div><picture><source type="image/avif" srcset="/review/wp-content/uploads/mw-copies/dr-darren-chan-200-0addb0a1c8.avif 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/dr-darren-chan-400-fecbe6651d.avif 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/dr-darren-chan-640-5341a52b6a.avif 640w" sizes="(max-width: 640px) 220px, (max-width: 760px) 260px, 240px"><source type="image/webp" srcset="/review/wp-content/uploads/mw-copies/dr-darren-chan-200-8101c5f641.webp 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/dr-darren-chan-400-74a0c17c22.webp 400w, /review/wp-content/uploads/mw-copies/dr-darren-chan-640-8d540cdf14.webp 640w" sizes="(max-width: 640px) 220px, (max-width: 760px) 260px, 240px"><img data-slot="about-doctor" class="vx-strains2__photo" src="/review/assets/dr-darren-chan.webp" alt="Dr. Darren Chan, Medical Director at Mediway Medical Centre" loading="lazy" decoding="async" width="640" height="863"></picture><ul class="vx-aside-rows"><li><span class="icon-dot icon-dot--xs icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>Medical Director</strong>, Mediway Medical Centre</span></li><li><span class="icon-dot icon-dot--xs icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Accredited Family Physician (FPAB)</span></li></ul>
+        <ul class="img-fc__rows"></ul>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="ls-tint section img-sec img-sec--blocks">
+<section class="section img-sec img-sec--blocks">
   <div class="container">
     <div class="section-head section-head--stacked"><h2 class="display">Price</h2></div>
     <div class="img-blocks">
@@ -2550,6 +2673,25 @@ a.img-card__link { min-height: 44px; text-decoration: none; }
           <li><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-plus-circle"/></svg></span><span class="vx-board__name">Medication <small>(only if the doctor prescribes it)</small></span><span class="vx-board__price"><strong data-count="38">$38</strong></span></li>
           <li class="is-standard"><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="vx-board__name">Total <small>(if prescribed)</small></span><span class="vx-board__price"><strong data-count="76">$76</strong></span></li>
         </ul><p class="ft-rc__foot vx-plist__foot"><svg class="ico " aria-hidden="true"><use href="#i-file-text"/></svg><span>All prices include GST. Prices are subject to change and may vary depending on individual clinical needs. Please contact us for the latest pricing.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ls-tint section img-sec img-sec--why" data-ribbon="why">
+  <div class="container why">
+    <div class="why__collage" data-reveal>
+      <picture><source type="image/avif" srcset="https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-200-191aec9da2.avif 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-400-22ad24f011.avif 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-640-5dc9294ea3.avif 640w, https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-800-d82835027b.avif 800w" sizes="(max-width: 640px) calc(61.34vw - 26px), (max-width: 900px) calc(44.98vw - 29px), (max-width: 1024px) calc(18.78vw - 33px), (max-width: 1281px) calc(18.75vw - 35px), 208px"><source type="image/webp" srcset="https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-200-cc75b170fb.webp 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-400-2a001c854e.webp 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-640-4582345dc3.webp 640w, https://mediwaymedical.com/wp-content/uploads/mw-copies/waiting-800-c7a93ea64e.webp 800w" sizes="(max-width: 640px) calc(61.34vw - 26px), (max-width: 900px) calc(44.98vw - 29px), (max-width: 1024px) calc(18.78vw - 33px), (max-width: 1281px) calc(18.75vw - 35px), 208px"><img data-slot="section-collage" src="/review/assets/waiting.webp" alt="Mediway Medical Centre waiting area" loading="lazy" decoding="async" width="800" height="600"></picture>
+      <picture><source type="image/avif" srcset="https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-200-c83a374e37.avif 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-400-19c7d049cd.avif 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-640-f12cb8dafe.avif 640w, https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-663-245f88dd2e.avif 663w" sizes="(max-width: 640px) calc(50vw - 22px), (max-width: 900px) calc(36.68vw - 24px), (max-width: 1024px) calc(15.28vw - 27px), (max-width: 1281px) calc(15.27vw - 28px), 170px"><source type="image/webp" srcset="https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-200-5d1ad0aa27.webp 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-400-268eac9da3.webp 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-640-51078c301f.webp 640w, https://mediwaymedical.com/wp-content/uploads/mw-copies/entrance-663-2cc882bdaa.webp 663w" sizes="(max-width: 640px) calc(50vw - 22px), (max-width: 900px) calc(36.68vw - 24px), (max-width: 1024px) calc(15.28vw - 27px), (max-width: 1281px) calc(15.27vw - 28px), 170px"><img data-slot="section-collage" src="/review/assets/entrance.webp" alt="Mediway Medical Centre clinic entrance" loading="lazy" decoding="async" width="663" height="616"></picture>
+      <picture><source type="image/avif" srcset="https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-200-4cfb4b6a7f.avif 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-400-aeac8dad3b.avif 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-640-0921f65ada.avif 640w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-800-475cc89d27.avif 800w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-960-b467842af6.avif 960w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-1200-ea676387f1.avif 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 900px) calc(90vw - 43px), (max-width: 1024px) calc(37.48vw - 50px), (max-width: 1281px) calc(37.5vw - 53px), 432px"><source type="image/webp" srcset="https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-200-92c2b30c92.webp 200w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-400-253032df2d.webp 400w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-640-3778571bbf.webp 640w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-800-d256490aee.webp 800w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-960-e13c2ca3c3.webp 960w, https://mediwaymedical.com/wp-content/uploads/mw-copies/reception-1200-1200-3e3c98ad0a.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 900px) calc(90vw - 43px), (max-width: 1024px) calc(37.48vw - 50px), (max-width: 1281px) calc(37.5vw - 53px), 432px"><img data-slot="section-collage-wide" class="why__collage-wide" src="/review/assets/reception-1200.webp" alt="Mediway Medical Centre reception" loading="lazy" decoding="async" width="1200" height="900"></picture>
+    </div>
+    <div class="why__body">
+      <h2 class="display">Emergency Contraception at Mediway</h2>
+      <p class="lead">A GP clinic at The Riverwalk, Clarke Quay, since 2016.</p>
+      <div class="why__grid">
+        <div class="why__item" data-reveal><span class="icon-dot icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>A Private Consultation</h3><p>One-to-one with the doctor, in a consultation room.</p></div></div>
+        <div class="why__item" data-reveal><span class="icon-dot icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><div><h3>Walk In or WhatsApp</h3><p>Message us first to check the wait, or walk in during opening hours.</p></div></div>
+        <div class="why__item" data-reveal><span class="icon-dot icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3>Easy to Reach</h3><p>Clarke Quay MRT (NE5), <span class="keep">Exit E</span>, close to the CBD.</p></div></div>
+        <div class="why__item" data-reveal><span class="icon-dot icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Open Six Days</h3><p><span class="nowrap">Mon–Fri 7:30am–6pm</span>, <span class="nowrap">Sat 7:30am–1pm</span>.</p></div></div>
       </div>
     </div>
   </div>

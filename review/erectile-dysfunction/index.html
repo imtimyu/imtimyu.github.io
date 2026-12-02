@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="mediway-remake 0c125504da15d403c5920695d390ab3b7b571896-dirty">
+<meta name="generator" content="mediway-remake 2e3616e7623f8642f327d737eab36479871f1fc7-dirty">
 
 
 <title>Erectile Dysfunction (ED) in Singapore | Mediway Medical Centre</title>
@@ -1371,6 +1371,8 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
     radial-gradient(900px 480px at 100% 100%, color-mix(in srgb, var(--color-blue) 7%, transparent), transparent 70%),
     color-mix(in srgb, var(--color-blue) 3%, white); border: 1px solid color-mix(in srgb, var(--color-pink) 14%, var(--border-hairline)); } }
 .card.flow__card { gap: 0; padding: 28px 28px 24px; background: var(--surface-card); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); }
+.page-inner .section--flow { padding-block: var(--section-space); }
+.page-inner .section--flow > .container::before { display: none; }
 .flow__line { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .flow__line path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .flow__node {
@@ -1379,12 +1381,23 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
   transition: background-color var(--duration), border-color var(--duration);
 }
 @supports (color: color-mix(in srgb, red, blue)) { .flow__node { border: 3px solid color-mix(in srgb, var(--color-pink) 45%, white); } }
+.flow-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 0; list-style: none; }
+.flow-steps__item { display: grid; grid-template-columns: var(--flow-rail) minmax(0, 1fr); column-gap: var(--flow-rail-gap); row-gap: 4px; align-items: start; }
 .flow-steps__dot {
   position: relative; z-index: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: var(--flow-rail); height: var(--flow-rail); border-radius: 50%;
   background: var(--color-tint-pink); color: var(--color-pink); box-shadow: 0 0 0 6px var(--surface-card);
   transition: box-shadow var(--duration) var(--ease);
 }
 .flow-steps__dot > .ico { width: 24px; height: 24px; }
+.flow-steps__num {
+  position: absolute; top: -4px; right: -6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--color-tint-blue); box-shadow: 0 0 0 2px var(--surface-card), inset 0 0 0 1px var(--border-hairline-strong);
+  font-size: var(--type-caption); font-weight: var(--weight-bold); line-height: 1; color: var(--text-link);
+}
+.flow-steps__title { padding-top: 4px; font-size: var(--type-body); line-height: 1.35; color: var(--text-heading); }
+.flow-steps__item p { font-size: var(--type-body-sm); font-weight: var(--weight-light); line-height: 1.6; color: var(--text-body); }
+.flow-steps__item:not(:has(.flow-steps__title)) p { grid-row: 1 / span 2; align-self: center; }
+.flow-steps__item p strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .flow-checks__tick {
   position: relative; z-index: 2; justify-self: center; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--color-tint-pink-strong); color: var(--color-pink);
@@ -1396,17 +1409,31 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 @supports (color: color-mix(in srgb, red, blue)) { .flow-steps__dot.is-lit { box-shadow: 0 0 0 6px var(--surface-card), 0 0 0 9px color-mix(in srgb, var(--color-pink) 30%, transparent); } }
 .flow__node.is-lit { background: var(--color-pink); border-color: var(--color-pink); animation: steps-pop 0.5s var(--ease-snap); }
 .flow-checks__tick.is-lit { animation: steps-pop 0.45s var(--ease-snap); }
+.flow-steps { position: relative; }
+.flow:not(.is-js) .flow-steps::before {
+  content: ""; position: absolute; left: calc(var(--flow-rail) / 2 - 1px); top: calc(var(--flow-rail) / 2); bottom: calc(var(--flow-rail) / 2); width: 2px;
+  background: linear-gradient(180deg, rgba(40, 111, 183, 0.35), rgba(239, 91, 160, 0.55));
+}
+@supports (color: color-mix(in srgb, red, blue)) { .flow:not(.is-js) .flow-steps::before { background: linear-gradient(180deg, color-mix(in oklch, var(--color-blue) 35%, transparent), color-mix(in oklch, var(--color-pink) 55%, transparent)); } }
 @media (min-width: 1025px) {
   .flow { padding: 40px 44px; gap: 40px; }
   .card.flow__card { padding: 34px 44px 30px; }
+  .flow-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .flow-steps__item { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .flow-steps__dot { --flow-dot: 68px; width: var(--flow-dot); height: var(--flow-dot); margin-bottom: 6px; }
   .flow-steps__dot > .ico { width: 26px; height: 26px; }
+  .flow-steps__title { padding-top: 0; }
+  .flow-steps__item p { max-width: 17.95em; }
   .flow-checks__tick { margin-top: -1px; }
+  .flow:not(.is-js) .flow-steps::before { left: 12%; right: 12%; top: 34px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, rgba(40, 111, 183, 0.35), rgba(239, 91, 160, 0.55)); }
+@supports (color: color-mix(in srgb, red, blue)) { .flow:not(.is-js) .flow-steps::before { background: linear-gradient(90deg, color-mix(in oklch, var(--color-blue) 35%, transparent), color-mix(in oklch, var(--color-pink) 55%, transparent)); } }
 }
 @media (max-width: 640px) {
   .flow { --flow-rail: 48px; --flow-rail-gap: 14px; margin-inline: -8px; padding: 16px 12px; gap: 24px; border-radius: var(--radius-lg); }
   .card.flow__card { padding: 22px 16px 18px; }
+  .flow-steps { gap: 22px; }
   .flow-steps__dot > .ico { width: 22px; height: 22px; }
+  .flow-steps__num { width: 22px; height: 22px; top: -5px; right: -7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-steps__dot.is-lit, .flow__node.is-lit, .flow-checks__tick.is-lit { animation: none; }
@@ -1460,7 +1487,10 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 .img-facts strong { display: block; font-size: var(--type-body); font-weight: var(--weight-bold); line-height: 1.25; color: var(--color-blue); }
 .img-facts small { display: block; margin-top: 2px; font-size: var(--type-caption); line-height: 1.35; color: var(--text-muted); }
 .img-callout h3 { margin-bottom: 4px; font-size: var(--type-body); color: var(--text-heading); }
-.img-callout p + p { margin-top: 8px; }
+.img-callout p + p { margin-top: 8px; } .img-sec--flow .img-callout { max-width: 1120px; margin-inline: auto; }
+@media (min-width: 1025px) {
+  .img-sec--flow .flow-steps:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .img-reads__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 15px 2px; border-bottom: 1px solid var(--border-hairline); color: inherit; text-decoration: none; }
 @media (max-width: 640px) {
   .img-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; margin-top: 24px; padding-top: 18px; }
@@ -1680,11 +1710,6 @@ a.img-card { display: flex; flex-direction: column; }
 .vx-aside-rows .icon-dot { flex: none; margin-top: 1px; }
 .vx-aside-rows strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .img-blocks__list--dots li { align-items: flex-start; } .img-blocks__list--dots .vx-areas__dot { margin-top: 9px; }
-.img-blocks__list--steps { list-style: none; }
-.img-blocks__list--steps li { display: flex; gap: 12px; align-items: flex-start; }
-.img-step-num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: -1px; border-radius: 50%; background: var(--color-tint-pink); font-size: var(--type-label); font-weight: var(--weight-bold); color: var(--text-accent-strong); font-variant-numeric: tabular-nums; }
-.img-blocks__steps li > span:last-child { display: grid; gap: 2px; }
-.img-blocks__steps strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
 .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); width: 100%; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
 @media (max-width: 899px) {
   .jobs { grid-template-columns: 1fr; max-width: 680px; }
@@ -2038,6 +2063,20 @@ a.img-card { display: flex; flex-direction: column; }
   .phone-v2 .mobile-bar--v2, .phone-v2 .mobile-bar--v2.is-away, .phone-v2 .to-top, .phone-v2 .to-top.is-shown { transition: none; }
 }
 
+@media (max-width: 640px) {
+  .phone-v2 .flow {
+    --flow-rail: 36px; --flow-rail-gap: 12px; gap: 0; padding: 20px 16px;
+    border: 1px solid var(--border-hairline); background: var(--surface-card); box-shadow: var(--shadow-card);
+  }
+  .phone-v2 .card.flow__card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .phone-v2 .card.flow__card + .card.flow__card { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border-hairline); }
+  .phone-v2 .flow-steps { gap: 18px; }
+  .phone-v2 .flow-steps__dot > .ico { width: 18px; height: 18px; }
+  .phone-v2 .flow-steps__num { width: 18px; height: 18px; top: -5px; right: -7px; font-size: var(--type-label); }
+  .phone-v2 .flow-checks__tick { width: 24px; height: 24px; }
+  .phone-v2 .flow-checks__tick .ico { width: 13px; height: 13px; }
+}
+
 .phone-v2 .visit-entrance { display: none; }
 @media (max-width: 640px) {
   .phone-v2 .visit-entrance { display: block; margin: 4px 0 12px; overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 3 / 2; }
@@ -2195,7 +2234,7 @@ a.img-card { display: flex; flex-direction: column; }
 }
 </style><noscript><style>button.menu-toggle, .site-search, .blog-side__search, .bl-side__search, .nf-search, .pkg__actions, .pkg__ref { display: none !important; } .pkg__ref-text { display: inline !important; } .pkg__ref-text::before { content: attr(data-text); } .nav__item:is(:hover, :focus-within) .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; } @media (max-width: 1199px) { .mobile-menu:target { display: block; } } @media (max-width: 640px) { .site-header__bar > noscript { margin-left: auto; } }</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mediwaymedical.com/#website","@type":"WebSite","description":"Singapore GP clinic with on-site X-ray, health screening, statutory medical examinations, vaccinations, STD testing, and diagnostic imaging.","inLanguage":"en-SG","name":"Mediway Medical Centre","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":{"@type":"EntryPoint","urlTemplate":"https://mediwaymedical.com/?s={search_term_string}"}},"publisher":{"@id":"https://mediwaymedical.com/#organization"},"url":"https://mediwaymedical.com/"},{"@id":"https://mediwaymedical.com/#organization","@type":["MedicalClinic","MedicalOrganization"],"address":{"@type":"PostalAddress","addressCountry":"SG","addressLocality":"Singapore","postalCode":"058416","streetAddress":"20 Upper Circular Rd, #B1-26/29 The Riverwalk"},"areaServed":{"@type":"Country","name":"Singapore"},"availableService":[{"@type":"MedicalTest","name":"Health Screening","url":"https://mediwaymedical.com/health-screening/"},{"@type":"MedicalTest","name":"Statutory Medical Examinations","url":"https://mediwaymedical.com/medical-examination/"},{"@type":"DiagnosticProcedure","description":"On-site X-ray; referrals for ultrasound, CT, MRI and DEXA scans.","name":"Diagnostic Imaging","url":"https://mediwaymedical.com/diagnostic-imaging/"},{"@type":"MedicalTest","name":"STD Testing","url":"https://mediwaymedical.com/std/"},{"@type":"MedicalTherapy","name":"STD Treatment","url":"https://mediwaymedical.com/std/"},{"@type":"MedicalTest","name":"HIV Testing","url":"https://mediwaymedical.com/hiv/"},{"@type":"MedicalTest","name":"HPV Testing","url":"https://mediwaymedical.com/hpv/"},{"@type":"MedicalProcedure","name":"HPV Vaccination","url":"https://mediwaymedical.com/hpv/"},{"@type":"MedicalProcedure","description":"Travel, flu, hepatitis and MMR vaccinations.","name":"Vaccinations","url":"https://mediwaymedical.com/vaccinations/"},{"@type":"MedicalProcedure","description":"Pap smear, fertility and premarital health services.","name":"Women's Health Services","url":"https://mediwaymedical.com/womens-health/"},{"@type":"MedicalTest","name":"Allergy Testing","url":"https://mediwaymedical.com/allergy-test/"}],"contactPoint":{"@type":"ContactPoint","areaServed":"SG","availableLanguage":"English","contactType":"customer service","email":"enquiry@mediwaymedical.com","telephone":"+65 6909 0190"},"description":"Singapore GP clinic with on-site X-ray, health screening, statutory medical examinations, vaccinations, STD testing, and diagnostic imaging.","email":"enquiry@mediwaymedical.com","foundingDate":"2016","geo":{"@type":"GeoCoordinates","latitude":1.2883,"longitude":103.8463},"hasMap":"https://maps.app.goo.gl/yAqGPe8agrY5tY989","image":"https://mediwaymedical.com/wp-content/uploads/2026/01/Our-Mediway-Medical-Team.webp","isAcceptingNewPatients":true,"logo":{"@id":"https://mediwaymedical.com/#logo","@type":"ImageObject","caption":"Mediway Medical Centre","contentUrl":"https://mediwaymedical.com/wp-content/uploads/2026/05/cropped-mediway-favicon.png","height":512,"url":"https://mediwaymedical.com/wp-content/uploads/2026/05/cropped-mediway-favicon.png","width":512},"medicalSpecialty":"https://schema.org/PrimaryCare","name":"Mediway Medical Centre","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","closes":"18:00","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30"},{"@type":"OpeningHoursSpecification","closes":"13:00","dayOfWeek":"Saturday","opens":"07:30"}],"priceRange":"$$","sameAs":["https://www.facebook.com/MediwayMedical/","https://www.instagram.com/mediwaymedicalcentre/","https://www.linkedin.com/company/mediway-medical-centre","https://maps.app.goo.gl/yAqGPe8agrY5tY989"],"telephone":"+65 6909 0190","url":"https://mediwaymedical.com/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalWebPage","@id":"https://mediwaymedical.com/erectile-dysfunction/#medicalwebpage","url":"https://mediwaymedical.com/erectile-dysfunction/","name":"Erectile Dysfunction (ED) in Singapore","headline":"Erectile Dysfunction (ED) in Singapore","description":"Speak with a doctor in confidence about erectile dysfunction at Clarke Quay. Private consultation $38 (incl. GST). WhatsApp us first or walk in.","inLanguage":"en-SG","isPartOf":{"@id":"https://mediwaymedical.com/#website"},"dateModified":"2026-12-01T16:00:01+08:00","lastReviewed":"2026-12-01","reviewedBy":{"@type":"Physician","@id":"https://mediwaymedical.com/darrenchan/#physician","name":"Dr. Darren Chan","url":"https://mediwaymedical.com/darrenchan/"},"audience":{"@type":"MedicalAudience","audienceType":"Patient","geographicArea":{"@type":"Country","name":"Singapore"}},"publisher":{"@id":"https://mediwaymedical.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalWebPage","@id":"https://mediwaymedical.com/erectile-dysfunction/#medicalwebpage","url":"https://mediwaymedical.com/erectile-dysfunction/","name":"Erectile Dysfunction (ED) in Singapore","headline":"Erectile Dysfunction (ED) in Singapore","description":"Speak with a doctor in confidence about erectile dysfunction at Clarke Quay. Private consultation $38 (incl. GST). WhatsApp us first or walk in.","inLanguage":"en-SG","isPartOf":{"@id":"https://mediwaymedical.com/#website"},"dateModified":"2026-12-02T21:15:14+08:00","lastReviewed":"2026-12-01","reviewedBy":{"@type":"Physician","@id":"https://mediwaymedical.com/darrenchan/#physician","name":"Dr. Darren Chan","url":"https://mediwaymedical.com/darrenchan/"},"audience":{"@type":"MedicalAudience","audienceType":"Patient","geographicArea":{"@type":"Country","name":"Singapore"}},"publisher":{"@id":"https://mediwaymedical.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can erectile dysfunction go away on its own?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. When ED is linked to stress, tiredness or alcohol, it may improve once those change. If it happens often or lasts several weeks, it is worth seeing a doctor, because there may be a cause worth checking, such as blood pressure, blood sugar or a medicine you take."}},{"@type":"Question","name":"Is erectile dysfunction a normal part of ageing?","acceptedAnswer":{"@type":"Answer","text":"ED becomes more common as men get older, but it is not something you simply have to accept. Conditions that become more common with age, such as diabetes and high blood pressure, are often part of the picture. A doctor can look at possible causes at any age, and talk you through the options that may suit you."}},{"@type":"Question","name":"Do I need a prescription for ED medicine in Singapore?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Singapore, medicines for erectile dysfunction are prescription-only. A doctor checks that a medicine is suitable for you, including with your other medicines and health conditions. Products sold online without a prescription may be fake or contain hidden ingredients."}},{"@type":"Question","name":"Can stress or anxiety cause erectile dysfunction?","acceptedAnswer":{"@type":"Answer","text":"Yes. Stress, anxiety, low mood and relationship difficulties can all affect erections, and worry about it can make the problem harder. Physical and emotional causes often overlap, so the doctor will ask about both. Talking it through, with a doctor or a counsellor, can help."}},{"@type":"Question","name":"Can erectile dysfunction be a sign of a heart problem?","acceptedAnswer":{"@type":"Answer","text":"It can share risk factors with heart disease and diabetes, such as high blood pressure, high cholesterol and smoking. That doesn't mean something is wrong, but it is worth mentioning to a doctor, who can check your blood pressure and advise on further checks."}},{"@type":"Question","name":"Do men with erectile dysfunction still have sexual desire?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Desire and erections involve different processes, so many men with ED still feel desire. A lower sex drive can be a separate issue, for example linked to hormones, mood or tiredness, and is worth mentioning to the doctor."}},{"@type":"Question","name":"How much does a consultation cost?","acceptedAnswer":{"@type":"Answer","text":"A doctor's consultation is $38, including GST. If the doctor prescribes medicine, its cost depends on the type and dose, and the doctor will tell you before you decide. Prices may change, so please contact us for the latest pricing."}},{"@type":"Question","name":"Will my visit be kept confidential?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your consultation is one-to-one with the doctor, and we handle your personal data under Singapore's Personal Data Protection Act. Your WhatsApp message can stay general: \"I would like to see a doctor\" is enough. Your partner is welcome to come with you, but doesn't need to."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mediwaymedical.com/"},{"@type":"ListItem","position":2,"name":"Erectile Dysfunction","item":"https://mediwaymedical.com/erectile-dysfunction/"}]}</script>
 <style>@media (max-width: 640px) { html.has-menu, html:has(body.phone-v2 .site-header.is-searching), html.has-dialog { overflow: hidden; } } @media (max-width: 640px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; } }</style>
@@ -2654,12 +2693,36 @@ a.img-card { display: flex; flex-direction: column; }
   </div>
 </section>
 
-<section class="section img-sec img-sec--blocks">
+<section class="section section--steps section--flow img-sec img-sec--flow">
   <div class="container">
     <div class="section-head section-head--stacked"><h2 class="display">What Happens at Your Consultation</h2></div>
-    <div class="img-blocks"><ol class="card img-blocks__list img-blocks__list--steps img-blocks__steps" data-reveal><li><span class="img-step-num" aria-hidden="true">1</span><span><strong>WhatsApp us first, or walk in.</strong> "Hi, I would like to see a doctor" is enough. You can also walk in during opening hours.</span></li><li><span class="img-step-num" aria-hidden="true">2</span><span><strong>A private conversation with the doctor.</strong> The doctor asks how long the problem has lasted, how often it happens, your general health, any medicines you take, and lifestyle factors such as smoking, alcohol, exercise and stress.</span></li><li><span class="img-step-num" aria-hidden="true">3</span><span><strong>An examination, if needed.</strong> For example, a blood pressure check. The doctor explains anything before doing it.</span></li><li><span class="img-step-num" aria-hidden="true">4</span><span><strong>Your options.</strong> The doctor explains possible causes and the options that may suit you. If a prescription medicine is suitable, the doctor can prescribe it during the visit and explain how to use it safely.</span></li></ol>
-      <div class="ft-callout img-callout"><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span><div><h3>Tell the Doctor About Every Medicine You Take</h3><p>Some ED medicines must not be taken with certain heart medicines.</p></div></div>
-    </div>
+<div class="flow" data-flow>
+  <div class="card flow__card flow__card--steps">
+    <ol class="flow-steps">
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="flow-steps__num" aria-hidden="true">1</span></span>
+        <h3 class="flow-steps__title">WhatsApp us first, or walk in</h3>
+        <p>"Hi, I would like to see a doctor" is enough. You can also walk in during opening hours.</p>
+      </li>
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-shield"/></svg><span class="flow-steps__num" aria-hidden="true">2</span></span>
+        <h3 class="flow-steps__title">A private conversation with the doctor</h3>
+        <p>The doctor asks how long the problem has lasted, how often it happens, your general health, any medicines you take, and lifestyle factors such as smoking, alcohol, exercise and stress.</p>
+      </li>
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-stethoscope"/></svg><span class="flow-steps__num" aria-hidden="true">3</span></span>
+        <h3 class="flow-steps__title">An examination, if needed</h3>
+        <p>For example, a blood pressure check. The doctor explains anything before doing it.</p>
+      </li>
+      <li class="flow-steps__item">
+        <span class="flow-steps__dot" data-flow-node><svg class="ico " aria-hidden="true"><use href="#i-filecheck"/></svg><span class="flow-steps__num" aria-hidden="true">4</span></span>
+        <h3 class="flow-steps__title">Your options</h3>
+        <p>The doctor explains possible causes and the options that may suit you. If a prescription medicine is suitable, the doctor can prescribe it during the visit and explain how to use it safely.</p>
+      </li>
+    </ol>
+  </div>
+</div>
+    <div class="ft-callout img-callout"><span class="icon-dot icon-dot--sm icon-dot--toned tone-blue"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Tell the Doctor About Every Medicine You Take</h3><p>Some ED medicines must not be taken with certain heart medicines.</p></div></div>
   </div>
 </section>
 
